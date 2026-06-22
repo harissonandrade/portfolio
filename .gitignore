@@ -1,0 +1,14 @@
+# Local preview tooling (static dev server) — keep locally, do not commit
+.claude/launch.json
+.claude/serve.ps1
+
+# Backstage / working docs — never deploy or expose publicly.
+# These describe the build process and internal notes; keep them local only.
+*.md
+Wireframe.pdf
+# If you ever add a README meant to be public, un-ignore it here:
+# !README.md
+.claude/
+.DS_Store
+Thumbs.db
+*.log

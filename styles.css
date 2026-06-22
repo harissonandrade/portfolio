@@ -1,0 +1,2878 @@
+:root {
+  /* Brand palette built from #3A6EA5 */
+  --brand-50: #f2f6fb;
+  --brand-100: #dce7f4;
+  --brand-200: #b9cee7;
+  --brand-300: #8fb1d6;
+  --brand-400: #628fbe;
+  --brand-500: #3a6ea5;
+  --brand-600: #305c8c;
+  --brand-700: #294c73;
+  --brand-800: #253f5d;
+  --brand-900: #21364e;
+
+  /* Itaú signature accent — contrast-adjusted from #EC7000 to clear AA large-text
+     (~3.3:1) on the light page background. Used ONLY for screen-annotation numerals. */
+  --itau-orange: #D96400;
+
+  /* Supporting neutrals */
+  --neutral-0: #ffffff;
+  --neutral-50: #f8fafc;
+  --neutral-100: #eef2f6;
+  --neutral-200: #d9e1ea;
+  --neutral-300: #bec8d4;
+  --neutral-500: #6b7788;
+  --neutral-700: #334155;
+  --neutral-900: #101828;
+
+  /* Semantic tokens */
+  --bg-top:    #f8f8f7;
+  --bg-mid:    #f4f4f2;
+  --bg-bottom: #f6f4ef;
+  --ink: var(--neutral-900);
+  --surface: var(--neutral-0);
+  --muted: #54606f;
+  --line: rgba(255, 255, 255, 0.62);
+  --line-strong: rgba(255, 255, 255, 0.86);
+  --shadow: 0 24px 60px rgba(20, 33, 54, 0.12);
+  --shadow-soft: 0 10px 28px rgba(20, 33, 54, 0.07);
+  --glass-fill: rgba(255, 255, 255, 0.34);
+  --glass-fill-strong: rgba(255, 255, 255, 0.5);
+  --glass-dark: rgba(37, 63, 93, 0.84);
+  --accent: var(--brand-600);
+  --accent-cool: var(--brand-400);
+  --focus: var(--brand-500);
+  --surface-tint: rgba(58, 110, 165, 0.08);
+  --surface-tint-strong: rgba(58, 110, 165, 0.14);
+  --radius: 30px;
+  --radius-sm: 18px;
+  --max-width: 1320px;
+  --page-gutter: 80px;
+  --page-gutter-tablet: 28px;
+  --page-gutter-mobile: 14px;
+  --stack-gap: 1rem;
+  --section-gap: 1.4rem;
+  --menu-gap: 0.6rem;
+  --desktop-reading-width: 1200px;
+  --prose-width: 680px;
+  --hero-card-pad-block: clamp(1.75rem, 3vw, 2.4rem);
+  --hero-card-pad-inline: clamp(1rem, 1.8vw, 1.4rem);
+  --font-sans: "Inter", "Segoe UI", "Aptos", sans-serif;
+  --font-display: "Inter", "Segoe UI", "Aptos", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem; /* header (~78px) + breathing room */
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(58, 110, 165, 0.2), transparent 22%),
+    radial-gradient(circle at 88% 16%, rgba(255, 255, 255, 0.78), transparent 18%),
+    radial-gradient(circle at 78% 76%, rgba(98, 143, 190, 0.14), transparent 22%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bottom) 100%);
+}
+
+body.case-study-page {
+  background:
+    radial-gradient(circle at 18% 16%, rgba(244, 236, 224, 0.95), transparent 26%),
+    radial-gradient(circle at 50% 18%, rgba(246, 240, 231, 0.78), transparent 18%),
+    radial-gradient(circle at 82% 14%, rgba(244, 236, 224, 0.88), transparent 24%),
+    linear-gradient(180deg, #f7f5f1 0%, #f4f1ec 52%, #f7f5f2 100%);
+}
+
+body.case-study-page .nav-shell nav {
+  display: none;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: 1rem;
+  z-index: 40;
+  padding: 0.75rem 1rem;
+  color: #ffffff;
+  background: #111111;
+  border-radius: 0.5rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: min(calc(100% - (var(--page-gutter) * 2)), var(--max-width));
+  margin: 0 auto;
+}
+
+.layout-stack {
+  display: grid;
+  gap: var(--stack-gap);
+}
+
+.layout-split {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--section-gap);
+  align-items: center;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: 0.85rem;
+}
+
+.nav-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 0 1.2rem;
+  background: rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.brand {
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.nav-shell .brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-shell .brand:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.42);
+    transform: translateY(-1px);
+  }
+
+  body.home-page .nav-shell .brand:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+.case-study-header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.case-study-header-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  height: 0;
+  margin-right: 0;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  opacity: 0;
+  transform: translateX(-0.35rem) scale(0.82);
+  pointer-events: none;
+  overflow: hidden;
+  transition:
+    width 180ms ease,
+    height 180ms ease,
+    margin-right 180ms ease,
+    opacity 220ms ease,
+    color 180ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-study-header-back-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+  transform: translateX(-0.02em);
+}
+
+body.case-study-back-hidden .case-study-header-back {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: var(--menu-gap);
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.24) 38%, rgba(255, 255, 255, 0.12) 62%, transparent 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.18));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 24px rgba(25, 40, 64, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-study-header-back:hover {
+    color: var(--brand-700);
+    border-color: rgba(255, 255, 255, 0.82);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.64),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+      0 14px 30px rgba(25, 40, 64, 0.12);
+    transform: translateX(0) scale(1.03);
+  }
+
+  .case-study-header-back:active {
+    transform: translateX(0) scale(0.98);
+  }
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--menu-gap);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 8px 18px rgba(27, 34, 52, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.42);
+  transform: translateY(-1px);
+}
+
+.hero-section {
+  min-height: calc(100vh - 86px);
+  display: flex;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.hero-shell {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.hero-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "meta"
+    "title"
+    "copy"
+    "actions";
+  gap: 1.15rem;
+  width: 100%;
+  max-width: none;
+  min-height: clamp(520px, calc(100vh - 170px), 760px);
+  padding: var(--hero-card-pad-block) var(--hero-card-pad-inline);
+  justify-items: stretch;
+  text-align: center;
+  align-content: center;
+}
+
+.hero-meta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.location,
+.status {
+  margin: 0;
+  padding: 0.48rem 0.9rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+    0 8px 18px rgba(24, 32, 56, 0.06);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+
+.location {
+  position: relative;
+  border-color: transparent;
+  isolation: isolate;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.location::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #009c3b, #ffdf00);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.92;
+}
+
+.location::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 223, 0, 0.18), rgba(0, 156, 59, 0.08) 36%, transparent 64%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.status {
+  position: relative;
+  border-color: transparent;
+  isolation: isolate;
+  overflow: visible;
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+}
+
+.status::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #a7b3c2, #7f8d9f 52%, #64c9f4);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.92;
+}
+
+.status-signal {
+  position: absolute;
+  top: -2.55rem;
+  left: calc(100% - 16px);
+  width: 44px;
+  height: 34px;
+  transform: rotate(45deg) scale(0.94);
+  transform-origin: 0% 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.signal-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.signal-arc {
+  fill: none;
+  stroke: rgba(58, 110, 165, 0.56);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 4px rgba(58, 110, 165, 0.08));
+  opacity: 0;
+  transform: translateY(2px) scale(0.96);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .status:hover .status-signal {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+  }
+
+  .status:hover .signal-arc {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .status:hover .signal-arc-1 {
+    transition-delay: 0ms;
+  }
+
+  .status:hover .signal-arc-2 {
+    transition-delay: 55ms;
+  }
+
+  .status:hover .signal-arc-3 {
+    transition-delay: 110ms;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .location:hover {
+    background: rgba(255, 255, 255, 0.39);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.68),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.22),
+      0 10px 20px rgba(24, 32, 56, 0.06);
+  }
+
+  .location:hover::after {
+    opacity: 1;
+  }
+}
+
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.08;
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.hero-main h1 {
+  grid-area: title;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  font-size: clamp(3.25rem, 5.6vw, 6rem);
+  font-weight: 700;
+  line-height: 1.04;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.hero-copy,
+.section-copy,
+.about-content p,
+.project-summary,
+.contact-copy {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.hero-copy {
+  grid-area: copy;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  font-size: clamp(1.02rem, 1.1vw, 1.18rem);
+  line-height: 1.55;
+}
+
+.hero-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: center;
+}
+
+.button {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.82rem 1.08rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 24px rgba(24, 32, 48, 0.08);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.02));
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.button-primary {
+  color: #ffffff;
+  background: var(--glass-dark);
+  border-color: rgba(185, 206, 231, 0.36);
+}
+
+.button-secondary {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: translateY(-1px) scale(1.01);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.56),
+      0 16px 28px rgba(24, 32, 48, 0.12);
+  }
+
+  .button-primary:hover {
+    background: rgba(37, 63, 93, 0.94);
+    border-color: rgba(220, 231, 244, 0.42);
+  }
+
+  .button-secondary:hover {
+    background: rgba(255, 255, 255, 0.48);
+    border-color: rgba(255, 255, 255, 0.84);
+  }
+}
+
+.button:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 14px rgba(24, 32, 48, 0.08);
+}
+
+.section-heading {
+  padding: 1.35rem 0 0.7rem;
+  gap: 0.8rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-heading .section-copy {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.eyebrow-light {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+h2 {
+  max-width: 100%;
+  font-size: clamp(2.15rem, 4vw, 3.8rem);
+}
+
+.section-copy {
+  margin-top: 0.15rem;
+  max-width: 100%;
+}
+
+.work-list {
+  display: grid;
+  gap: 1.2rem;
+  padding-bottom: 2.75rem;
+}
+
+.project-card {
+  position: relative;
+  padding: 1.45rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--glass-fill-strong), var(--glass-fill));
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(28px) saturate(145%);
+  backdrop-filter: blur(28px) saturate(145%);
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent 34%),
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.36), transparent 30%);
+}
+
+.project-card[data-layout="feature"] {
+  grid-template-columns: minmax(290px, 0.9fr) minmax(320px, 1.1fr);
+}
+
+.project-card-warm,
+.project-card-neutral {
+  background:
+    linear-gradient(180deg, rgba(249, 244, 236, 0.76), rgba(244, 236, 224, 0.46)),
+    linear-gradient(135deg, rgba(196, 168, 132, 0.18), rgba(255, 255, 255, 0.18));
+}
+
+.project-card-cool {
+  background:
+    linear-gradient(180deg, rgba(230, 246, 253, 0.82), rgba(210, 237, 250, 0.52)),
+    linear-gradient(135deg, rgba(0, 155, 222, 0.16), rgba(255, 255, 255, 0.18));
+}
+
+.project-copy-wrap {
+  position: relative;
+  z-index: 1;
+  align-content: start;
+  gap: 0.82rem;
+}
+
+.project-copy-wrap h3 {
+  max-width: 100%;
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  line-height: 1.1;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.project-summary {
+  max-width: 100%;
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-tags li {
+  padding: 0.42rem 0.7rem;
+  background: rgba(255, 255, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  font-size: 0.9rem;
+}
+
+.project-link {
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-link:hover {
+    color: var(--brand-700);
+  }
+}
+
+.project-visual {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  object-fit: contain;
+  object-position: center;
+  justify-self: end;
+  filter: drop-shadow(0 14px 24px rgba(21, 23, 27, 0.12));
+}
+
+.project-visual-tall {
+  max-height: 430px;
+}
+
+.project-visual-wide {
+  max-height: 320px;
+}
+
+.about-section[data-layout="profile"] {
+  padding: 0 0 3rem;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.72fr) minmax(0, 1.28fr);
+  align-items: stretch;
+  gap: 1.6rem;
+  padding: 1.45rem;
+  background: linear-gradient(180deg, var(--glass-fill-strong), var(--glass-fill));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+}
+
+.about-photo {
+  width: auto;
+  height: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  align-self: stretch;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+}
+
+.about-copy {
+  align-content: center;
+  gap: 0.95rem;
+}
+
+.about-content p {
+  margin: 0;
+}
+
+.contact-section {
+  padding-top: 4rem;
+  padding-bottom: 6rem;
+}
+
+.contact-shell {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: inherit;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  text-align: center;
+}
+
+.contact-shell .eyebrow-light {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.contact-shell h2 {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  max-width: 100%;
+}
+
+.contact-shell .contact-copy {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.contact-links {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contact-links a,
+.case-study-cta-links a {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.82rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid rgba(58, 110, 165, 0.22);
+  text-decoration: none;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  background: rgba(58, 110, 165, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 10px 24px rgba(24, 32, 48, 0.08);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    color 220ms ease;
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.contact-links a::before,
+.case-study-cta-links a::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.02));
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-links a:hover,
+  .case-study-cta-links a:hover {
+    transform: translateY(-1px) scale(1.01);
+    background: rgba(58, 110, 165, 0.14);
+    border-color: rgba(255, 255, 255, 0.84);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.56),
+      0 16px 28px rgba(24, 32, 48, 0.12);
+  }
+}
+
+.contact-links a:active,
+.case-study-cta-links a:active {
+  transform: translateY(0) scale(0.985);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 14px rgba(24, 32, 48, 0.08);
+}
+
+@media (min-width: 960px) {
+  /* ── Centered column system ─────────────────────────────────────
+     Prose: 680px — all text content. max-width set on inner blocks,
+     never on .container sections (would break the shared left edge).
+  ──────────────────────────────────────────────────────────────── */
+
+  /* Title block + section headings: 3-column grid creates a centered 680px column.
+     Children go in column 2 and left-align naturally — matching the left edge
+     of all other centered 680px prose blocks on the page. */
+  .case-study-article .case-study-title-block,
+  .case-study-article .section-heading.case-study-subsection {
+    grid-template-columns: 1fr min(var(--prose-width), 100%) 1fr;
+  }
+
+  .case-study-article .case-study-title-block > *,
+  .case-study-article .section-heading.case-study-subsection > * {
+    grid-column: 2;
+    max-width: none;
+    margin-inline: 0;
+  }
+
+  /* Non-container prose blocks — centered */
+  .case-study-article .case-study-body.case-study-panel,
+  .case-study-article .case-study-panel.case-study-insights,
+  .case-study-article .case-study-reflection .case-study-body,
+  .case-study-article .case-study-outcome-note,
+  .case-study-article .case-study-compare,
+  .case-study-article .case-study-cta-shell,
+  .case-study-article .case-study-visual-note,
+  .case-study-article .case-study-metrics,
+  .case-study-article .discovery-synthesis > *,
+  .case-study-article .new-experience,
+  .case-study-article .screen-annotation {
+    max-width: var(--prose-width);
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  /* Video wrapper: prose width, centered so caption aligns */
+  .case-study-article .case-study-video-wrapper {
+    max-width: var(--prose-width);
+    margin-inline: auto;
+  }
+
+  /* Video element itself: phone-screen size, centered within the wrapper */
+  .case-study-article .case-study-video {
+    max-width: 360px;
+    margin-inline: auto;
+  }
+}
+
+.case-study-title-block {
+  padding: 2.5rem 0 2.2rem;
+  gap: 1.1rem;
+}
+
+.case-study-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  margin-bottom: 0.55rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.case-study-back-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-study-back:hover {
+    color: var(--brand-700);
+    transform: translateX(-1px);
+  }
+}
+
+.case-study-title-block h1 {
+  font-size: clamp(2.35rem, 4.2vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.case-study-dek {
+  margin: 0;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+  line-height: 1.6;
+}
+
+.case-study-byline {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--neutral-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.case-study-subsection {
+  padding-top: 1.35rem;
+  padding-bottom: 0.7rem;
+  gap: 0.8rem;
+}
+
+.case-study-subsection .eyebrow {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.case-study-subsection h2 {
+  font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.case-study-subsection .section-copy {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.case-study-content {
+  padding-bottom: 2.2rem;
+}
+
+.case-study-overview-flow {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.case-study-panel {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.case-study-body {
+  gap: 1.5rem;
+}
+
+.case-study-body,
+.case-study-reflection .case-study-body {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.case-study-paragraph {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.case-study-artifact,
+.case-study-note,
+.case-study-stat {
+  background: rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.case-study-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.case-study-metrics-outcome {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.case-study-outcome-note {
+  margin-top: 0.7rem;
+}
+
+.case-study-stat,
+.case-study-note,
+.case-study-artifact {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.15rem;
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: calc(var(--radius-sm) + 2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52);
+}
+
+.case-study-kicker {
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.case-study-value {
+  display: block;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.case-study-label,
+.case-study-note p,
+.case-study-artifact p {
+  margin: 0;
+}
+
+.case-study-artifact .case-study-visual-note,
+.case-study-block .case-study-visual-note {
+  margin: 0;
+}
+
+.case-study-note .eyebrow,
+.case-study-artifact .eyebrow,
+.case-study-stat .case-study-kicker {
+  margin-bottom: 0;
+}
+
+.case-study-note .case-study-subtitle,
+.case-study-artifact .case-study-subtitle {
+  margin-top: 0;
+}
+
+.case-study-visual-note {
+  margin: 0;
+  display: grid;
+  gap: var(--stack-gap);
+}
+
+/* Device-sized screenshot — constrains only the image to a phone width and
+   centers it inside the full-width card. Scoped to the --device modifier so the
+   shared Credit Engine figures are unaffected. */
+.case-study-visual-note--device .case-study-image {
+  max-width: 320px;
+  display: block;
+  margin: 0 auto;
+}
+
+.case-study-image {
+  width: 100%;
+  margin-top: 0;
+  border-radius: calc(var(--radius-sm) + 2px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.case-study-caption {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.case-study-subtitle {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.case-study-compare,
+.case-study-insights {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.case-study-text {
+  gap: 1.2rem;
+}
+
+.case-study-block {
+  gap: 0.65rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(16, 24, 40, 0.08);
+}
+
+.case-study-block:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.case-study-artifacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.case-study-reflection .eyebrow {
+  color: var(--brand-700);
+}
+
+.case-study-reflection .case-study-subtitle {
+  color: var(--ink);
+}
+
+.case-study-reflection .case-study-paragraph {
+  color: var(--neutral-700);
+}
+
+.case-study-video-wrapper {
+  margin: 2rem auto;
+}
+
+.case-study-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 24px;
+  background: #f5f5f5;
+}
+
+.case-study-cta h2 {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.case-study-cta {
+  padding-top: 4rem;
+  padding-bottom: 6rem;
+}
+
+.case-study-cta-shell {
+  max-width: none;
+  margin: 0;
+}
+
+.case-study-cta-copy {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--neutral-500);
+  margin-top: 0.5rem;
+}
+
+.case-study-cta-links {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+
+/* ─── New Experience — section intro ─────────────────────────── */
+.new-experience > .eyebrow,
+.new-experience > .case-study-subtitle,
+.new-experience-intro {
+  text-align: left;
+  max-width: var(--prose-width);
+  margin-inline: auto;
+}
+
+.new-experience > .case-study-subtitle {
+  margin-bottom: 0.5rem;
+}
+
+.new-experience-intro {
+  margin-top: 0.5rem;
+  margin-bottom: 3rem;
+}
+
+/* ─── New Experience — screen annotation blocks ───────────────── */
+.screen-annotation {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: start;
+  margin: 3rem 0;
+}
+
+.screen-annotation--reversed {
+  grid-template-columns: 1.2fr 1fr;
+}
+
+.screen-annotation--reversed .screen-annotation-image {
+  order: 2;
+}
+
+.screen-annotation-image {
+  display: flex;
+  justify-content: center;
+}
+
+.screen-annotation-image img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  border-radius: 32px;
+  background: #f5f5f5;
+}
+
+.screen-annotation-text h4 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin: 0.5rem 0 1.5rem;
+  font-weight: 700;
+}
+
+.screen-annotation-text ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: annotation;
+}
+
+.screen-annotation-text ol li {
+  counter-increment: annotation;
+  position: relative;
+  padding-left: 2.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.screen-annotation-text ol li::before {
+  content: counter(annotation);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: var(--itau-orange);
+}
+
+@media (max-width: 960px) {
+  .screen-annotation,
+  .screen-annotation--reversed {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .screen-annotation--reversed .screen-annotation-image {
+    order: unset;
+  }
+
+  .screen-annotation-image img {
+    max-width: 280px;
+  }
+
+  .screen-annotation-text h4 {
+    font-size: 1.25rem;
+  }
+}
+
+/* ─── What we built — hero hub + subordinate feature row (post-purchase) ─── */
+.built-stack {
+  max-width: var(--prose-width);
+  margin-inline: auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Keep the hero's top margin (spacing from the section opener) but drop its
+   bottom margin so the gap down to the feature row stays tight (the 1.25rem
+   .built-stack gap), reading as one "hub + what it organizes" unit. */
+.built-stack .screen-annotation {
+  margin-bottom: 0;
+}
+
+.built-features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.built-feature {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.built-feature img {
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  border-radius: 24px;
+  background: #f5f5f5;
+}
+
+.built-feature figcaption {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 160px;
+}
+
+.built-feature-line {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .built-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-shell,
+  .section-heading,
+  .work-list,
+  .about-section,
+  .contact-shell {
+    max-width: var(--desktop-reading-width);
+    margin-inline: auto;
+  }
+
+  .hero-main {
+    padding: clamp(2rem, 2.8vw, 2.5rem) clamp(1.15rem, 1.9vw, 1.6rem);
+  }
+
+  .hero-main h1 {
+    max-width: 100%;
+    font-size: clamp(3.6rem, 4.4vw, 5.4rem);
+  }
+
+  .project-card[data-layout="feature"] {
+    grid-template-columns: minmax(320px, 0.92fr) minmax(360px, 1.08fr);
+  }
+
+  .project-visual-tall {
+    max-height: 460px;
+  }
+
+  .project-visual-wide {
+    max-height: 340px;
+  }
+
+}
+
+@media (max-width: 960px) {
+  .container {
+    width: min(calc(100% - (var(--page-gutter-tablet) * 2)), var(--max-width));
+  }
+
+  /* Project cards collapse to a single column so the image (DOM-last) sits as
+     a full-width banner above the text (order:-1). Matches the v61 stacked
+     recipe; the two photo cards re-declare the same 1fr via their ID rules. */
+  .project-card[data-layout="feature"] {
+    grid-template-columns: 1fr;
+  }
+
+  .project-visual {
+    order: -1;
+    justify-self: stretch;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+
+  .case-study-metrics,
+  .case-study-compare,
+  .case-study-insights,
+  .case-study-artifacts {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-main h1 {
+    max-width: 100%;
+    font-size: clamp(2.5rem, 7vw, 4rem);
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-shell {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.85rem;
+    padding: 0.9rem 1rem;
+    border-radius: 28px;
+  }
+
+  .hero-section {
+    min-height: calc(100svh - 116px);
+    padding: 0.85rem 0;
+  }
+
+  .hero-main {
+    min-height: calc(100svh - 150px);
+    padding: 1.5rem 1rem;
+  }
+
+  .hero-main h1 {
+    font-size: clamp(2.2rem, 8.2vw, 3.25rem);
+    line-height: 1.04;
+  }
+
+  .hero-copy {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+
+  .hero-actions,
+  .contact-links {
+    width: 100%;
+  }
+
+  .button,
+  .contact-links a {
+    width: 100%;
+  }
+
+  .contact-shell {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: min(calc(100% - (var(--page-gutter-mobile) * 2)), var(--max-width));
+  }
+
+  .hero-meta {
+    gap: 0.55rem;
+  }
+
+  .location,
+  .status {
+    width: 100%;
+  }
+
+  /* v10 — lowered vw coefficient so the hero h1 stays ≤ 3 lines down to 320px
+     (8.8vw rendered 4 lines at 381/320). 8vw → ~30.5px @381, ~25.6px @320. */
+  .hero-main h1 {
+    font-size: clamp(1.5rem, 8vw, 2.65rem);
+  }
+
+  .project-card,
+  .about-content {
+    padding: 1rem;
+  }
+
+  .hero-main {
+    min-height: calc(100svh - 138px);
+    padding: 1.25rem 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Discovery Synthesis ─────────────────────────────────────── */
+.discovery-synthesis {
+  padding-block: 1.75rem 1.25rem;
+}
+
+/* Page-scoped (post-purchase): pull the lone pull-quote nearer the stat
+   tiles above it so it reads as amplifying the metrics. Modifier-scoped
+   so the shared Credit Engine boards keep their default spacing. */
+.discovery-synthesis--attached {
+  padding-top: 0.9rem;
+}
+
+.ds-header {
+  margin-bottom: 2rem;
+}
+
+.ds-title {
+  font-size: clamp(1.75rem, 2.5vw, 2rem);
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+
+.ds-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.ds-group {
+  margin-bottom: 1.75rem;
+}
+
+.ds-group:last-child {
+  margin-bottom: 0;
+}
+
+.ds-group-title {
+  margin: 0 0 0.625rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Clear break where a board hands off to the next first-level section
+   (targets only "What changed", which directly follows a board). */
+.discovery-synthesis + .section-heading.case-study-subsection {
+  padding-top: 2rem;
+}
+
+.ds-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: stretch;
+}
+
+.ds-card {
+  flex: 0 0 calc((100% - 2 * 0.625rem) / 3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.25rem;
+  border-radius: 6px;
+  min-width: 0;
+}
+
+.ds-card--neutral     { background: #EDEEF0; }
+.ds-card--pain        { background: #F8B5B0; }
+.ds-card--opportunity { background: #A5DCAE; }
+
+
+.ds-card-label {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--neutral-700);
+  line-height: 1.4;
+}
+
+.ds-card-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--neutral-900);
+  letter-spacing: -0.01em;
+}
+
+.ds-card-body {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--neutral-700);
+}
+
+.ds-card-quote {
+  margin: 0;
+}
+
+.ds-card-quote p {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--neutral-700);
+}
+
+.ds-card-quote footer {
+  margin-top: 0.5rem;
+}
+
+.ds-card-quote cite {
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--neutral-700);
+}
+
+.ds-card-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--neutral-700);
+}
+
+.ds-card-list li + li {
+  margin-top: 0.35rem;
+}
+
+/* Bar chart */
+.ds-chart-figure {
+  margin: 0;
+  width: 100%;
+}
+
+.ds-bar-chart {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ds-bar-row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.ds-bar-label {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--neutral-700);
+  text-align: right;
+}
+
+.ds-bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.ds-bar-track {
+  flex: 1;
+  height: 36px;
+  background: rgba(16, 24, 40, 0.07);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.ds-bar {
+  height: 100%;
+  width: calc(var(--value) / var(--max-value, 100) * 100%);
+  background: #1E5BBA;
+  border-radius: 0 4px 4px 0;
+}
+
+.ds-bar-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--neutral-700);
+  white-space: nowrap;
+  min-width: 3.25rem;
+}
+
+.ds-chart-caption {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--muted);
+  width: 100%;
+}
+
+/* ─── Pull-quote card variant ─────────────────────────────────── */
+.ds-card--pullquote .ds-pullquote {
+  margin: 0;
+}
+
+.ds-card--pullquote .ds-pullquote-text {
+  margin: 0;
+  font-size: 1.125rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--neutral-900);
+  letter-spacing: 0;
+}
+
+/* .ds-cards uses flex-wrap: wrap (default) at all breakpoints.
+   Each .ds-card is flex: 0 0 calc((100% - 2 * 0.625rem) / 3) — exactly
+   one-third of the row (~220px at 680px), so 3 fit per row; groups with
+   4–5 cards wrap to a second row naturally. */
+
+@media (max-width: 639px) {
+  .ds-card {
+    flex: 1 1 100%;
+  }
+
+  .ds-bar-row {
+    grid-template-columns: 5rem 1fr;
+    gap: 0.5rem;
+  }
+
+  .ds-bar-value {
+    min-width: 3rem;
+  }
+}
+
+/* ─── Home page (index.html) — scoped overrides ──────────────────────
+   All rules below are gated on body.home-page so the three case study
+   pages render unchanged. */
+
+/* Full-viewport hero (v6): inherits the base .hero-section/.hero-main
+   min-heights; only the grid rows change (no actions row — the proof strip
+   is the hero's final content element). */
+body.home-page .hero-section {
+  position: relative;
+}
+
+body.home-page .hero-main {
+  grid-template-areas:
+    "meta"
+    "title"
+    "copy"
+    "proof";
+  gap: 1.4rem;
+}
+
+
+/* Evidence strip — compact proof tiles, reusing the .case-study-stat
+   visual language at a smaller scale. */
+.hero-proof {
+  grid-area: proof;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+}
+
+.hero-proof-item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 150px;
+  max-width: 230px;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(16, 24, 40, 0.10);
+  border-radius: var(--radius-sm);
+  box-shadow:
+    0 1px 3px rgba(16, 24, 40, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.80),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.20);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-proof-item:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 16px rgba(16, 24, 40, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.90),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .hero-proof-item:hover::after {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4) 65%, rgba(255, 255, 255, 0.6));
+  }
+}
+
+.hero-proof-item:focus-visible {
+  transform: translateY(-2px);
+}
+
+/* Tooltip — visual-only (anchor aria-label carries the destination for AT). */
+.hero-proof-tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translate(-50%, 4px);
+  padding: 0.4rem 0.7rem;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  background: rgba(16, 24, 40, 0.92);
+  border-radius: 8px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.hero-proof-item:hover .hero-proof-tooltip,
+.hero-proof-item:focus-visible .hero-proof-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Light-graded edge — top-lit gradient border (Tier 2 / Task 4). */
+.hero-proof-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.2) 65%, rgba(255, 255, 255, 0.42));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hero-proof-value {
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-proof-label {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--neutral-700);
+}
+
+/* Per-card metric line — small, bold values + muted label, distinct from tags. */
+.project-metric {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-metric strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Section headings on the home page sit below the hero h1 in the hierarchy.
+   Scoped so the global h2 rule (used by the case pages) is untouched. */
+body.home-page .section-heading h2 {
+  font-size: clamp(1.9rem, 2.6vw, 2.6rem);
+}
+
+/* v65 — at narrow widths the 2.6vw term bottoms out near the 1.9rem floor,
+   leaving the heading oversized and wrapping to 3 heavy lines. Scale it down. */
+@media (max-width: 480px) {
+  body.home-page .section-heading h2 {
+    font-size: clamp(1.5rem, 7.2vw, 1.9rem);
+  }
+}
+
+/* Evidence strip stacks vertically on narrow screens. */
+@media (max-width: 720px) {
+  .hero-proof {
+    flex-direction: column;
+  }
+
+  .hero-proof-item {
+    max-width: none;
+    width: 100%;
+  }
+
+  /* v10 — collapse project cards to a single column. The two-column track
+     min (290px + 320px) no longer fits the card below ~712px, so the copy
+     column was overflowing and getting clipped by the card's overflow:hidden
+     (title/summary cut off). The image already has order:-1, so it stacks on
+     top and the copy flows full-width beneath. */
+  body.home-page .project-card[data-layout="feature"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* v10 — below 960px the three tiles sit in a narrow row, and a centered
+   nowrap tooltip on the rightmost tile overflowed the viewport. Let it wrap
+   and cap its width so the hidden element can never widen the page. */
+@media (max-width: 960px) {
+  .hero-proof-tooltip {
+    white-space: normal;
+    max-width: min(240px, 70vw);
+  }
+}
+
+/* ─── Liquid glass refinement (v4) — home only ───────────────────────
+   All rules gated on body.home-page; shared tokens and the case-study
+   pages are untouched. */
+
+/* Task 1 — Give the blur something to blur.
+   Richer, larger orbs over the existing base gradient. Default (scroll)
+   background-attachment means the orbs travel with the document, so as you
+   scroll, different color fields pass behind the sticky nav and diffuse
+   through its blur (the "liquid" effect). */
+body.home-page {
+  background:
+    radial-gradient(58% 26% at 50% 7%,  rgba(58, 110, 165, 0.10), transparent 70%),
+    radial-gradient(48% 32% at 84% 22%, rgba(98, 143, 190, 0.08), transparent 72%),
+    radial-gradient(52% 34% at 12% 44%, rgba(58, 110, 165, 0.07), transparent 72%),
+    radial-gradient(66% 42% at 56% 86%, rgba(214, 196, 168, 0.14), transparent 75%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 46%, var(--bg-bottom) 100%);
+}
+
+/* Task 5 (v4) — keep copy that sits directly over the orb field above AA by
+   stepping it to the darker body role (= neutral-700). The proof label is
+   handled as a support role in the v9 block. */
+body.home-page .hero-copy,
+body.home-page .section-heading .section-copy {
+  color: var(--home-body);
+}
+
+/* Task 2 — Tier 2: translucent surfaces, blur removed (the nav already
+   blurs underneath these; per-element blur is redundant + costly). */
+body.home-page .nav-links a,
+body.home-page .location,
+body.home-page .status,
+body.home-page .project-tags li {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Task 2 — Tier 3: near-solid cards / about / contact, blur removed.
+   Higher opacity raises text contrast and makes the nav read more glassy by
+   contrast. Warm/neutral/cool tints preserved via hue-shifted near-whites. */
+body.home-page .project-card,
+body.home-page .about-content {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body.home-page .project-card-warm {
+  background:
+    linear-gradient(180deg, rgba(250, 244, 235, 0.92), rgba(244, 235, 223, 0.86)),
+    linear-gradient(135deg, rgba(196, 168, 132, 0.16), rgba(255, 255, 255, 0));
+}
+
+body.home-page .project-card-neutral {
+  background:
+    linear-gradient(180deg, rgba(249, 244, 236, 0.92), rgba(244, 236, 224, 0.86)),
+    linear-gradient(135deg, rgba(196, 168, 132, 0.16), rgba(255, 255, 255, 0));
+}
+
+body.home-page .project-card-cool {
+  background:
+    linear-gradient(180deg, rgba(230, 246, 253, 0.92), rgba(210, 237, 250, 0.86)),
+    linear-gradient(135deg, rgba(0, 155, 222, 0.16), rgba(255, 255, 255, 0));
+}
+
+body.home-page .about-content {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.82));
+}
+
+/* Task 3 — Tier 1 light-graded gradient edges (nav + hero buttons).
+   Flat 1px border swapped for a masked gradient ring, brightest at top with a
+   faint bottom-edge recovery; bottom inner light added for refraction feel. */
+body.home-page .nav-shell {
+  position: relative;
+  border-color: transparent;
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+}
+
+body.home-page .button {
+  overflow: visible;
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 24px rgba(24, 32, 48, 0.08);
+}
+
+body.home-page .nav-shell::after,
+body.home-page .button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.25) 60%, rgba(255, 255, 255, 0.45));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Dark primary button keeps a cooler refractive edge. */
+body.home-page .button-primary::after {
+  background: linear-gradient(180deg, rgba(185, 206, 231, 0.55), rgba(185, 206, 231, 0.15));
+}
+
+/* ─── Micro-interactions (v7/v8) — home only ────────────────────────── */
+
+/* Both pills: symmetric centering — same height, padding, radius, baseline. */
+body.home-page .location,
+body.home-page .status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 0.9rem;
+  line-height: 1;
+}
+
+body.home-page .status {
+  font-family: inherit;
+  font-size: 0.82rem;
+  text-align: inherit;
+}
+
+/* Prevent the text from shrinking when the signal expands — pill must grow. */
+body.home-page .status > span:first-child {
+  flex-shrink: 0;
+}
+
+/* Signal: collapsed at rest (zero width, invisible) — pill hugs its text.
+   On hover/focus/pin it expands inline, pushing the pill wider. */
+body.home-page .status .status-signal {
+  position: static;
+  display: block;
+  width: 0;
+  height: 17px;
+  margin-left: 0;
+  opacity: 0;
+  flex: none;
+  flex-shrink: 0;
+  overflow: hidden;
+  transform: translateX(-4px) scale(0.8);
+  transition:
+    width 360ms cubic-bezier(0.34, 1.3, 0.4, 1),
+    margin-left 360ms cubic-bezier(0.34, 1.3, 0.4, 1),
+    opacity 240ms 80ms ease,
+    transform 360ms cubic-bezier(0.34, 1.3, 0.4, 1);
+}
+
+/* Expanded state: hover (desktop) only — no pin/focus-visible trigger. */
+body.home-page .status:hover .status-signal {
+  width: 22px;
+  margin-left: 0.45rem;
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* Arc draw-in: staggered delay after pill expansion begins. */
+body.home-page .status:hover .signal-arc {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+body.home-page .status:hover .signal-arc-1 {
+  transition-delay: 80ms;
+}
+
+body.home-page .status:hover .signal-arc-2 {
+  transition-delay: 135ms;
+}
+
+body.home-page .status:hover .signal-arc-3 {
+  transition-delay: 190ms;
+}
+
+/* Reduced motion: instant collapse/expand, no transitions. */
+@media (prefers-reduced-motion: reduce) {
+  body.home-page .status .status-signal {
+    transition: none;
+  }
+}
+
+
+/* ─── Typography & text-color roles (v9) — home only ──────────────────
+   Three text roles as home-scoped tokens. The contact section is an
+   inverted (dark) surface and keeps its own light-on-dark treatment, so
+   .contact-copy is intentionally NOT mapped to --home-body (that would be
+   dark text on dark slate). */
+body.home-page {
+  --home-ink: var(--ink);          /* headings near-black (#101828) */
+  --home-body: var(--neutral-700); /* running text (#334155) */
+  --home-support: var(--muted);    /* secondary labels (#54606f) */
+}
+
+/* INK — all headings. (= current --ink, so no visual change; makes the role
+   explicit. Contact h2 stays white via the more-specific .contact-shell h2.) */
+body.home-page .hero-main h1,
+body.home-page .section-heading h2,
+body.home-page .project-copy-wrap h3 {
+  color: var(--home-ink);
+}
+
+/* BODY — running text on light surfaces. */
+body.home-page .project-summary,
+body.home-page .about-copy p,
+body.home-page .project-metric {
+  color: var(--home-body);
+}
+
+/* SUPPORT — secondary labels / metadata (eyebrows keep their brand color). */
+body.home-page .hero-proof-label,
+body.home-page .project-tags li {
+  color: var(--home-support);
+}
+
+
+/* Task 3 — brand-blue metric/proof values: the visual thread from hero tile
+   to card metric to case page. Bold; verified ≥ 4.5:1 on every surface. */
+body.home-page .hero-proof-value,
+body.home-page .project-metric strong {
+  color: var(--brand-600);
+}
+
+/* Task 4 — heading tracking (eyebrows unchanged). */
+body.home-page .hero-main h1 {
+  letter-spacing: -0.025em;
+}
+
+body.home-page .section-heading h2 {
+  letter-spacing: -0.02em;
+}
+
+body.home-page .project-copy-wrap h3 {
+  letter-spacing: -0.015em;
+}
+
+/* ─── Scroll FAB ─────────────────────────────────────────────────────────── */
+
+/* Base = DOWN state: centered, floating */
+body.home-page .scroll-fab {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  z-index: 80;
+
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  padding: 0;
+
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow:
+    0 2px 8px rgba(16, 24, 40, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.80);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-700, #334155);
+  cursor: pointer;
+
+  /* No transition on left/right — position snaps on state change */
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    background 200ms ease;
+
+  animation: fab-float 2.2s ease-in-out infinite;
+}
+
+@keyframes fab-float {
+  0%   { transform: translateX(-50%) translateY(0); }
+  50%  { transform: translateX(-50%) translateY(6px); }
+  100% { transform: translateX(-50%) translateY(0); }
+}
+
+/* UP state: lower-right, static */
+body.home-page .scroll-fab.is-up {
+  left: auto;
+  right: 2rem;
+  transform: none;
+  animation: none;
+  bottom: 2rem;
+}
+
+/* Icon */
+body.home-page .scroll-fab-icon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+body.home-page .scroll-fab:not(.is-up) .scroll-fab-icon {
+  transform: rotate(0deg);
+  transition: transform 300ms cubic-bezier(0.34, 1.3, 0.4, 1);
+}
+
+body.home-page .scroll-fab.is-up .scroll-fab-icon {
+  transform: rotate(180deg);
+  transition: transform 300ms cubic-bezier(0.34, 1.3, 0.4, 1);
+}
+
+/* Hover — DOWN state: pause float, lift */
+body.home-page .scroll-fab:not(.is-up):hover {
+  animation-play-state: paused;
+  transform: translateX(-50%) translateY(-2px);
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 4px 14px rgba(16, 24, 40, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+/* Hover — UP state: lift only */
+body.home-page .scroll-fab.is-up:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow:
+    0 4px 14px rgba(16, 24, 40, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+body.home-page .scroll-fab:focus-visible {
+  outline: 3px solid var(--brand-600);
+  outline-offset: 3px;
+}
+
+body.home-page .scroll-fab.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.home-page .scroll-fab.scroll-fab--hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+@media (max-width: 480px) {
+  body.home-page .scroll-fab {
+    bottom: 1.5rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  body.home-page .scroll-fab.is-up {
+    right: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home-page .scroll-fab {
+    animation: none;
+  }
+
+  body.home-page .scroll-fab,
+  body.home-page .scroll-fab .scroll-fab-icon {
+    transition: opacity 200ms ease;
+  }
+}
+
+body.home-page main {
+  padding-bottom: 5rem; /* FAB (44px) + 2rem gap + breathing room */
+}
+
+/* ─── Credit Engine card image ───────────────────────────────────────────── */
+/* Absolute fill: image covers right half of card; card height set by text column */
+/* v61 — Consolidated photo-card image positioning (replaces v51c–v60).
+   A single breakpoint (960px) flips desktop ↔ stacked for both photo cards;
+   no other media query touches their image layout. */
+body.home-page #card-credit-engine,
+body.home-page #card-post-purchase,
+body.home-page #card-wallet {
+  align-items: start;
+}
+
+body.home-page #card-credit-engine,
+body.home-page #card-post-purchase,
+body.home-page #card-wallet {
+  min-height: 380px;
+}
+
+/* Desktop (>960px): text sits in the left grid column; the image is lifted
+   out of flow and overlaid flush to the card's top/right, contained to the
+   card's height (which the text column drives). */
+body.home-page #card-credit-engine .project-visual,
+body.home-page #card-post-purchase .project-visual,
+body.home-page #card-wallet .project-visual {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  align-self: unset;
+  filter: none;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.home-page #card-credit-engine .project-copy-wrap,
+body.home-page #card-post-purchase .project-copy-wrap,
+body.home-page #card-wallet .project-copy-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Stacked (≤960px): collapse to a single column so the image returns to flow
+   as a full-width banner ABOVE the text (order:-1), capped in height and
+   cropped to keep the phone as the focal point. */
+@media (max-width: 960px) {
+  body.home-page #card-credit-engine,
+  body.home-page #card-post-purchase,
+  body.home-page #card-wallet {
+    grid-template-columns: 1fr;
+  }
+
+  body.home-page #card-credit-engine,
+  body.home-page #card-post-purchase,
+  body.home-page #card-wallet {
+    overflow: visible;
+  }
+
+  /* v65 — Stacked cards show the FULL image width with no horizontal crop;
+     height follows the image's natural aspect (no 280px cap). This replaces
+     the v60–v64 cover/banner treatment. The v63/v64 bottom-fade mask existed
+     ONLY in this stacked block (to disguise the cover crop) — with contain
+     there is no crop to hide, so the mask is removed here. Desktop (>960px)
+     keeps its own absolute object-fit:contain overlay and is untouched. */
+  body.home-page .project-card.layout-split .project-visual,
+  body.home-page #card-credit-engine .project-visual,
+  body.home-page #card-post-purchase .project-visual,
+  body.home-page #card-wallet .project-visual {
+    position: relative;
+    order: -1;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center top;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  body.home-page #card-wallet .project-visual {
+    width: calc(100% + 2 * 1.45rem);
+    margin-inline-start: auto;
+    margin-inline-end: -1.45rem;
+    margin-top: -1.45rem;
+    padding-inline: 0;
+    height: auto;
+    max-height: none;
+    object-fit: cover;
+    object-position: right top;
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  body.home-page #card-credit-engine .project-visual {
+    width: calc(100% + 2 * 1.45rem);
+    margin-inline-start: auto;
+    margin-inline-end: -1.45rem;
+    margin-top: -1.45rem;
+    padding-inline: 0;
+    height: auto;
+    max-height: none;
+    object-fit: cover;
+    object-position: right top;
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+}
+
+/* Task 1 — measure caps on running text (headings uncapped). */
+body.home-page .hero-copy {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+body.home-page .section-heading .section-copy {
+  max-width: 70ch;
+}
+
+body.home-page .contact-copy {
+  max-width: 65ch;
+}
+
+body.home-page .about-copy p {
+  max-width: 70ch;
+}
+
+/* v11 — whole-card hover. The title's underline now fires on card hover (not
+   just link hover) so the card reads as one control, and the card itself lifts
+   a step. Hover-capable pointers only. */
+@media (hover: hover) and (pointer: fine) {
+  body.home-page .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 32px 72px rgba(20, 33, 54, 0.18);
+  }
+
+  body.home-page .project-card:hover .project-link {
+    color: var(--brand-700);
+    text-decoration: none;
+  }
+
+  /* Pressed feel: settle from the lift toward the surface. Scoped to fine
+     pointers so it can't fight the browser's native touch tap-highlight. */
+  body.home-page .project-card:active {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No lift/press animation; the underline + shadow swap still apply but jump
+     without a transition. */
+  body.home-page .project-card {
+    transition: none;
+  }
+
+  body.home-page .project-card:hover,
+  body.home-page .project-card:active {
+    transform: none;
+  }
+}
+
+/* v37 — Scroll reveal */
+body.home-page.js-ready .project-card,
+body.home-page.js-ready .about-content,
+body.home-page.js-ready .contact-shell {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.home-page.js-ready .project-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.home-page.js-ready .about-content.is-revealed,
+body.home-page.js-ready .contact-shell.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.home-page.js-ready .project-card:nth-child(1) { transition-delay: 0ms; }
+body.home-page.js-ready .project-card:nth-child(2) { transition-delay: 80ms; }
+body.home-page.js-ready .project-card:nth-child(3) { transition-delay: 160ms; }
+
+@media (hover: hover) and (pointer: fine) {
+  body.home-page.js-ready .project-card.is-revealed:hover {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+    transition-delay: 0ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home-page.js-ready .project-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  body.home-page.js-ready .about-content,
+  body.home-page.js-ready .contact-shell {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ─── Responsive text balance (v10) — home only ───────────────────────
+   Progressive enhancement (no fallback needed). Fixes observed at 768px:
+   h1 wrapped 3 lines with a one-word widow; the Work h2 wrapped to a
+   single-word last line; section/summary last lines ran short. */
+body.home-page .hero-main h1,
+body.home-page .section-heading h2,
+body.home-page .project-copy-wrap h3 {
+  text-wrap: balance;
+}
+
+body.home-page .hero-copy,
+body.home-page .section-copy,
+body.home-page .project-summary,
+body.home-page .about-copy p,
+body.home-page .contact-copy {
+  text-wrap: pretty;
+}
+
+/* ─── Clickable cards (v11) — stretched link, home only ────────────────
+   Each card becomes one control via the title anchor's ::after, which
+   stretches over the whole card. No card-wrapping anchor (that would make
+   the SR announce all card copy as the link name); the accessible name
+   stays the title text, the ↗ svg stays aria-hidden, one tab stop per card.
+
+   Stacking setup — the card already has position:relative. Three things would
+   otherwise break the stretch:
+     1. .project-copy-wrap is position:relative, so it (not the card) would be
+        the containing block for the ::after — the stretch would cover only the
+        copy column, missing the image. Released to static below.
+     2. .project-visual has z-index:1, so it would paint above the stretched
+        layer → a dead zone over the image. The overlay is given z-index:2.
+     3. .project-card::before (decorative glass sheen, pointer-events:none) must
+        stay below the content. With the card promoted to a stacking context
+        (isolation), it drops to z-index:-1 — same visual order as before
+        (card fill → sheen → copy/image), now with a clean base layer. */
+body.home-page .project-card {
+  isolation: isolate;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+body.home-page .project-card::before {
+  z-index: -1;
+}
+
+body.home-page .project-copy-wrap {
+  /* position:static releases the containing block so ::after stretches over the
+     card, not just the copy column. z-index:auto is the subtle part — copy-wrap
+     is a GRID ITEM, and grid/flex items honor z-index even while static, so the
+     base z-index:1 would create a stacking context that traps the overlay below
+     the image's own z-index:1 item. Reset it; the ::before sits at z-index:-1
+     now, so the copy no longer needs lifting to clear it. */
+  position: static;
+  z-index: auto;
+}
+
+body.home-page .project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+/* Focus — the card (not just the inline title box) shows the site's 3px ring
+   when the title link is focused via keyboard. */
+@supports selector(:has(*)) {
+  body.home-page .project-card:has(.project-link:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* Suppress the link's own inline outline so the ring isn't drawn twice. */
+  body.home-page .project-link:focus-visible {
+    outline: none;
+  }
+}
+
+/* Fallback (no :has support) — outline the stretched ::after, which is already
+   card-sized, instead of the inline title box. */
+@supports not selector(:has(*)) {
+  body.home-page .project-link:focus-visible {
+    outline: none;
+  }
+
+  body.home-page .project-link:focus-visible::after {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+/* ─── Nav item states (v12 / v13 fix) — home only ─────────────────────
+   Diagnosis (v13): the resting chip appearance has THREE sources, not one:
+     1. border: 1px solid rgba(255,255,255,0.72) — zeroed in v12
+     2. background: rgba(255,255,255,0.34)        — the pill fill
+     3. box-shadow: inset highlight + drop shadow — the frosted depth
+   v12 only fixed #1. Reset #2 and #3 to none at rest.
+   Border width stays 1px (transparent) so active states have zero layout
+   shift. background-color transitions exist on .nav-links a; no movement so
+   this is reduced-motion safe. Case pages retain all three. */
+body.home-page .nav-links a {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Hover: faint wash only — clearly lighter than .is-current so the states
+   are distinguishable. No border at hover (doesn't imply "current"). */
+@media (hover: hover) and (pointer: fine) {
+  body.home-page .nav-links a:hover {
+    background: rgba(255, 255, 255, 0.28);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+}
+
+/* Scroll-spy: section currently in the viewport's center band.
+   1px solid brand border + brand tint. The 3px :focus-visible outline sits
+   outside the box with an offset, so both coexist without collision.
+   border-color + background-color transition 180ms (color only, no movement
+   — reduced-motion safe). */
+body.home-page .nav-links a.is-current {
+  color: var(--ink);
+  border-color: transparent;
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.10);
+}
+
+/* ─── Hero pill text-only at rest (v18) — home only ───────────────────
+   Pills are bare text at rest; the white elevated chip materialises on
+   hover/pin. The ::before gradient rings are suppressed so only the
+   fill + shadow define the chip on interaction. Layout (padding, radius,
+   display) is unchanged so no shift occurs when fill appears.
+   background + box-shadow transition together so the chip fades in. */
+body.home-page .location,
+body.home-page .status {
+  background: transparent;
+  box-shadow: none;
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+body.home-page .location::before,
+body.home-page .status::before {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.home-page .location:hover,
+  body.home-page .status:hover {
+    background: rgba(255, 255, 255, 0.90);
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.10);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home-page .location,
+  body.home-page .status {
+    transition: none;
+  }
+}
+
+/* v21/v22/v23 — Hero text slot */
+body.home-page .hero-slot {
+  overflow: hidden;
+  /* font-size here so 2em resolves to one line of slot text (item inherits) */
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  height: 2em;       /* CSS fallback — correct now that font-size is on container */
+  padding-block: 2px; /* sub-pixel buffer at entry/exit edges */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  width: 100%;
+}
+
+body.home-page .hero-slot-item {
+  position: absolute;
+  white-space: nowrap;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--brand-600);
+  letter-spacing: 0.01em;
+  line-height: 2;
+  transform: translateY(0);
+  filter: drop-shadow(0 1px 0.5px rgba(0, 0, 0, 0.15));
+}
+
+@media (max-width: 400px) {
+  body.home-page .hero-slot {
+    height: auto;
+    min-height: 2em;
+  }
+
+  body.home-page .hero-slot-item {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+
+/* v41/v43 — Section heading spacing */
+body.home-page .section-heading {
+  gap: 0.5rem;
+  padding-bottom: 1.6rem;
+}
+
+body.home-page .work-list {
+  padding-top: 0.4rem;
+  margin-bottom: 4rem;
+}
+
+body.home-page .about-section {
+  padding-top: 1.4rem;
+  margin-bottom: 4rem;
+}
+
+
+/* v29 — Brazil phrase: solid green */
+body.home-page .hero-slot-item.is-brazil {
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+  background-clip: unset;
+  color: #1a7a3c;
+  filter: none;
+}
+
+/* v67 — restore slot text styling (cascade-final, overrides any earlier rules) */
+body.home-page .hero-slot-item {
+  font-weight: 700;
+  color: var(--brand-600);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+}
+
+body.home-page .hero-slot-item.is-brazil {
+  background: none;
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+  background-clip: unset;
+  color: #1a7a3c;
+  filter: none;
+}
