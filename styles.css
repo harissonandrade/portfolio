@@ -2876,3 +2876,117 @@ body.home-page .hero-slot-item.is-brazil {
   color: #1a7a3c;
   filter: none;
 }
+
+/* ─── Mobile header ──────────────────────────────────────────────────────────
+   Breakpoint: 720px — same as the existing nav-shell mobile rule (line ~1525).
+   Mobile: full brand name only; desktop nav links hidden. */
+
+.brand-initials { display: none; }
+
+@media (max-width: 720px) {
+  /* Row layout replaces the column layout set by the existing 720px rule */
+  .nav-shell {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* Hide the desktop nav */
+  .nav-shell > nav,
+  nav[aria-label="Primary"] { display: none; }
+
+  /* Pill wrapper — margin-left:auto pushes it to the right edge */
+  .nav-pill {
+    position: relative;
+    align-items: center;
+    margin-left: auto;
+  }
+
+  /* Respect [hidden] attribute — display only when not hidden */
+  .nav-pill:not([hidden])      { display: flex; }
+  .nav-pill-menu:not([hidden]) { display: block; }
+
+  /* Trigger button — same pill aesthetics as .nav-links a */
+  .nav-pill-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.34);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.58),
+      0 8px 18px rgba(27, 34, 52, 0.08);
+    -webkit-backdrop-filter: blur(18px) saturate(130%);
+    backdrop-filter: blur(18px) saturate(130%);
+    cursor: pointer;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  /* Fixed width prevents layout shift when label changes between sections */
+  .nav-pill-label {
+    display: inline-block;
+    min-width: 5rem;
+    text-align: center;
+  }
+
+  .nav-pill-caret {
+    display: inline-block;
+    font-size: 0.75em;
+    opacity: 0.6;
+    transition: transform 200ms ease;
+    line-height: 1;
+  }
+
+  .nav-pill-trigger[aria-expanded="true"] .nav-pill-caret {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown menu — glass card anchored to the right of the pill */
+  .nav-pill-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 10rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 12px 32px rgba(20, 33, 54, 0.14);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    backdrop-filter: blur(24px) saturate(150%);
+    z-index: 10;
+  }
+
+  .nav-pill-menu a {
+    display: block;
+    padding: 0.65rem 0.9rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 500;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .nav-pill-menu a:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.72);
+  }
+
+  .nav-pill-menu a[aria-current="true"] {
+    color: var(--ink);
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.72);
+  }
+}

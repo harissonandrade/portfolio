@@ -234,3 +234,102 @@ if (navList && spySections.length && "IntersectionObserver" in window) {
   window.addEventListener("scroll", resolveCurrent, { passive: true });
   window.addEventListener("resize", resolveCurrent, { passive: true });
 }
+
+// ─── Mobile nav pill ─────────────────────────────────────────────────────────
+// Shows initials + a section-aware pill on mobile. No-ops on desktop.
+// Extends the IntersectionObserver pattern; does not touch existing observers.
+function initMobileNav() {
+  const MQ = window.matchMedia("(max-width: 720px)");
+  if (!MQ.matches) return;
+
+  const pill    = document.querySelector(".nav-pill");
+  const trigger = document.querySelector(".nav-pill-trigger");
+  const menu    = document.getElementById("nav-pill-menu");
+  const label   = document.querySelector(".nav-pill-label");
+  if (!pill || !trigger || !menu || !label) return;
+
+  const LABELS = { work: "Work", about: "About", contact: "Contact" };
+
+  // 1. Reveal pill only after #work scrolls into / past the viewport top.
+  const workEl = document.getElementById("work");
+  if (workEl) {
+    new IntersectionObserver(([entry]) => {
+      // Hide when #work hasn't been reached yet (strictly below viewport).
+      const belowViewport = !entry.isIntersecting && entry.boundingClientRect.top > 0;
+      pill.toggleAttribute("hidden", belowViewport);
+    }, { threshold: 0 }).observe(workEl);
+  }
+
+  // 2. Scroll-spy: update pill label and aria-current when section changes.
+  const spySections = ["work", "about", "contact"]
+    .map(id => document.getElementById(id)).filter(Boolean);
+
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      if (LABELS[id]) label.textContent = LABELS[id];
+      menu.querySelectorAll("a[href^='#']").forEach(a => {
+        if (a.getAttribute("href") === `#${id}`) {
+          a.setAttribute("aria-current", "true");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+    });
+  }, { rootMargin: "-50% 0px -50% 0px", threshold: 0 });
+  spySections.forEach(s => spyObserver.observe(s));
+
+  // Edge case: contact section near page bottom may never cross the mid-band.
+  const updateAtBottom = () => {
+    const doc = document.documentElement;
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+      const last = spySections[spySections.length - 1];
+      if (last && LABELS[last.id]) {
+        label.textContent = LABELS[last.id];
+        menu.querySelectorAll("a[href^='#']").forEach(a => {
+          if (a.getAttribute("href") === `#${last.id}`) {
+            a.setAttribute("aria-current", "true");
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      }
+    }
+  };
+  window.addEventListener("scroll", updateAtBottom, { passive: true });
+
+  // 3. Menu toggle — open/close, focus management, dismiss on outside/Esc.
+  function openMenu() {
+    trigger.setAttribute("aria-expanded", "true");
+    menu.removeAttribute("hidden");
+    const first = menu.querySelector("a");
+    if (first) first.focus();
+  }
+
+  function closeMenu(returnFocus = true) {
+    trigger.setAttribute("aria-expanded", "false");
+    menu.setAttribute("hidden", "");
+    if (returnFocus) trigger.focus();
+  }
+
+  trigger.addEventListener("click", () => {
+    trigger.getAttribute("aria-expanded") === "true" ? closeMenu() : openMenu();
+  });
+
+  menu.querySelectorAll("a").forEach(a =>
+    a.addEventListener("click", () => closeMenu(false))
+  );
+
+  document.addEventListener("click", e => {
+    if (!pill.contains(e.target)) closeMenu(false);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && trigger.getAttribute("aria-expanded") === "true") {
+      closeMenu(true);
+    }
+  });
+}
+
+initMobileNav();
