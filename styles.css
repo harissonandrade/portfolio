@@ -1592,6 +1592,10 @@ h2 {
     padding: 1rem;
   }
 
+  .section-heading {
+    padding-inline: 1rem;
+  }
+
   .hero-main {
     min-height: calc(100svh - 138px);
     padding: 1.25rem 0.9rem;
@@ -2007,7 +2011,7 @@ body.home-page .section-heading h2 {
    leaving the heading oversized and wrapping to 3 heavy lines. Scale it down. */
 @media (max-width: 480px) {
   body.home-page .section-heading h2 {
-    font-size: clamp(1.5rem, 7.2vw, 1.9rem);
+    font-size: clamp(1.25rem, 5.5vw, 1.65rem);
   }
 }
 
@@ -2472,11 +2476,6 @@ body.home-page #card-wallet .project-copy-wrap {
   body.home-page #card-post-purchase,
   body.home-page #card-wallet {
     grid-template-columns: 1fr;
-  }
-
-  body.home-page #card-credit-engine,
-  body.home-page #card-post-purchase,
-  body.home-page #card-wallet {
     overflow: visible;
   }
 
@@ -2531,6 +2530,7 @@ body.home-page #card-wallet .project-copy-wrap {
     -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
     mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   }
+
 }
 
 /* Task 1 — measure caps on running text (headings uncapped). */
@@ -2888,6 +2888,7 @@ body.home-page .hero-slot-item.is-brazil {
   .nav-shell {
     flex-direction: row;
     align-items: center;
+    justify-content: flex-start;
   }
 
   /* Hide the desktop nav */
