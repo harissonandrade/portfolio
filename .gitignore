@@ -12,3 +12,7 @@ Wireframe.pdf
 .DS_Store
 Thumbs.db
 *.log
+
+# Working files — keep the folder tracked but ignore its contents
+_work/
+!_work/.gitkeep
