@@ -43,6 +43,7 @@ function initHeroSlot() {
     incoming.className = "hero-slot-item";
     incoming.textContent = PHRASES[nextIndex];
     incoming.setAttribute("aria-hidden", "true");
+    incoming.style.transform = "translateY(100%)";
     container.appendChild(incoming);
 
     incoming.animate(
